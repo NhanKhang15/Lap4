@@ -12,6 +12,14 @@
     }
     
     int studentId = Integer.parseInt(idParam);
+
+    // 6.1: Email Validation
+    if (email != null && !email.trim().isEmpty()) {
+        if (!email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+            response.sendRedirect("edit_student.jsp?id=" + studentId + "&error=Invalid email format");
+            return;
+        }
+    }
     
     Connection conn = null;
     PreparedStatement pstmt = null;

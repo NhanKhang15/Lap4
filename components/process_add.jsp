@@ -12,6 +12,20 @@
         return;
     }
     
+    // 6.2: Student Code Pattern Validation
+    if (!studentCode.matches("[A-Z]{2}[0-9]{3,}")) {
+        response.sendRedirect("add_student.jsp?error=Invalid Student Code: Must be 2 uppercase letters + 3+ digits (e.g., SV123)");
+        return;
+    }
+    
+    // 6.1: Email Validation
+    if (email != null && !email.trim().isEmpty()) {
+        if (!email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+            response.sendRedirect("add_student.jsp?error=Invalid email format");
+            return;
+        }
+    }
+    
     Connection conn = null;
     PreparedStatement pstmt = null;
     
